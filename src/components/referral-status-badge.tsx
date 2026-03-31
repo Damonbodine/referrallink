@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { cn, formatEnumLabel } from "@/lib/utils";
 
 const statusColors: Record<string, string> = {
   Draft: "bg-gray-100 text-gray-700 border-gray-300",
@@ -17,7 +17,7 @@ const statusColors: Record<string, string> = {
 export function ReferralStatusBadge({ status }: { status: string }) {
   return (
     <Badge variant="outline" className={cn("font-medium", statusColors[status] ?? "")}>
-      {status === "InProgress" ? "In Progress" : status === "NoShow" ? "No Show" : status}
+      {formatEnumLabel(status)}
     </Badge>
   );
 }

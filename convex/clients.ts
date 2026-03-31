@@ -10,9 +10,9 @@ export const list = query({
     if (!me) return [];
     let clients;
     if (args.status) {
-      clients = await ctx.db.query("clients").withIndex("by_status", (q) => q.eq("status", args.status!)).collect();
+      clients = await ctx.db.query("clients").withIndex("by_status", (q) => q.eq("status", args.status!)).take(100);
     } else {
-      clients = await ctx.db.query("clients").order("desc").collect();
+      clients = await ctx.db.query("clients").order("desc").take(100);
     }
     if (me.role === "CaseManager") {
       clients = clients.filter((c) => c.assignedCaseManagerId === me._id);

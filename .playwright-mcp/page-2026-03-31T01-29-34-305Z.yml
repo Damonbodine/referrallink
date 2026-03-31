@@ -1,0 +1,128 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]
+  - generic [ref=e14]:
+    - generic [ref=e17]:
+      - link "ReferralLink" [ref=e19] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e20]
+        - generic [ref=e23]: ReferralLink
+      - generic [ref=e25]:
+        - generic [ref=e26]: Navigation
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Dashboard" [ref=e30] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e31]
+              - generic [ref=e36]: Dashboard
+          - listitem [ref=e37]:
+            - link "Admin" [ref=e38] [cursor=pointer]:
+              - /url: /admin
+              - img [ref=e39]
+              - generic [ref=e42]: Admin
+          - listitem [ref=e43]:
+            - link "Referrals" [ref=e44] [cursor=pointer]:
+              - /url: /referrals
+              - img [ref=e45]
+              - generic [ref=e48]: Referrals
+          - listitem [ref=e49]:
+            - link "Clients" [ref=e50] [cursor=pointer]:
+              - /url: /clients
+              - img [ref=e51]
+              - generic [ref=e56]: Clients
+          - listitem [ref=e57]:
+            - link "Providers" [ref=e58] [cursor=pointer]:
+              - /url: /providers
+              - img [ref=e59]
+              - generic [ref=e63]: Providers
+          - listitem [ref=e64]:
+            - link "Reports" [ref=e65] [cursor=pointer]:
+              - /url: /reports
+              - img [ref=e66]
+              - generic [ref=e69]: Reports
+      - generic [ref=e71]:
+        - paragraph [ref=e72]: Test Admin
+        - paragraph [ref=e73]: Admin
+    - main [ref=e74]:
+      - generic [ref=e75]:
+        - button "Toggle Sidebar" [ref=e76]:
+          - img
+          - generic [ref=e77]: Toggle Sidebar
+        - separator [ref=e78]
+        - button "Open user menu" [ref=e80] [cursor=pointer]:
+          - img "Test Admin's logo" [ref=e83]
+      - main [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - heading "Provider Directory" [level=1] [ref=e88]
+            - button "Add Provider" [ref=e89]:
+              - img
+              - text: Add Provider
+          - table [ref=e92]:
+            - rowgroup [ref=e93]:
+              - row "Organization Categories Capacity Accepting Phone" [ref=e94]:
+                - columnheader "Organization" [ref=e95]
+                - columnheader "Categories" [ref=e96]
+                - columnheader "Capacity" [ref=e97]
+                - columnheader "Accepting" [ref=e98]
+                - columnheader "Phone" [ref=e99]
+            - rowgroup [ref=e100]:
+              - row "Austin Recovery Center SubstanceAbuse MentalHealth Full No 512-555-0105" [ref=e101]:
+                - cell "Austin Recovery Center" [ref=e102]:
+                  - link "Austin Recovery Center" [ref=e103] [cursor=pointer]:
+                    - /url: /providers/ph76c18915tw6b8pj1vkjw6m9x83wpsv
+                - cell "SubstanceAbuse MentalHealth" [ref=e104]:
+                  - generic [ref=e105]:
+                    - generic [ref=e106]: SubstanceAbuse
+                    - generic [ref=e107]: MentalHealth
+                - cell "Full" [ref=e108]:
+                  - generic [ref=e109]: Full
+                - cell "No" [ref=e110]
+                - cell "512-555-0105" [ref=e111]
+              - row "Workforce Solutions Capital Area Employment Education Available Yes 512-555-0104" [ref=e112]:
+                - cell "Workforce Solutions Capital Area" [ref=e113]:
+                  - link "Workforce Solutions Capital Area" [ref=e114] [cursor=pointer]:
+                    - /url: /providers/ph7av4zjv5py4pcjh2qy49p2es83wk2d
+                - cell "Employment Education" [ref=e115]:
+                  - generic [ref=e116]:
+                    - generic [ref=e117]: Employment
+                    - generic [ref=e118]: Education
+                - cell "Available" [ref=e119]:
+                  - generic [ref=e120]: Available
+                - cell "Yes" [ref=e121]
+                - cell "512-555-0104" [ref=e122]
+              - row "Central Texas Food Bank FoodAssistance Available Yes 512-555-0103" [ref=e123]:
+                - cell "Central Texas Food Bank" [ref=e124]:
+                  - link "Central Texas Food Bank" [ref=e125] [cursor=pointer]:
+                    - /url: /providers/ph77x5k7gj7sevbt44erdf6vq983xcde
+                - cell "FoodAssistance" [ref=e126]:
+                  - generic [ref=e128]: FoodAssistance
+                - cell "Available" [ref=e129]:
+                  - generic [ref=e130]: Available
+                - cell "Yes" [ref=e131]
+                - cell "512-555-0103" [ref=e132]
+              - row "SafeHaven Housing Services Housing DomesticViolence Limited Yes 512-555-0102" [ref=e133]:
+                - cell "SafeHaven Housing Services" [ref=e134]:
+                  - link "SafeHaven Housing Services" [ref=e135] [cursor=pointer]:
+                    - /url: /providers/ph77ca6e6px9nw0v3d29ttfsqn83xawm
+                - cell "Housing DomesticViolence" [ref=e136]:
+                  - generic [ref=e137]:
+                    - generic [ref=e138]: Housing
+                    - generic [ref=e139]: DomesticViolence
+                - cell "Limited" [ref=e140]:
+                  - generic [ref=e141]: Limited
+                - cell "Yes" [ref=e142]
+                - cell "512-555-0102" [ref=e143]
+              - row "Hope Community Health Center Healthcare MentalHealth Available Yes 512-555-0101" [ref=e144]:
+                - cell "Hope Community Health Center" [ref=e145]:
+                  - link "Hope Community Health Center" [ref=e146] [cursor=pointer]:
+                    - /url: /providers/ph795phnj6g5y850x9efrhrzt583xyk0
+                - cell "Healthcare MentalHealth" [ref=e147]:
+                  - generic [ref=e148]:
+                    - generic [ref=e149]: Healthcare
+                    - generic [ref=e150]: MentalHealth
+                - cell "Available" [ref=e151]:
+                  - generic [ref=e152]: Available
+                - cell "Yes" [ref=e153]
+                - cell "512-555-0101" [ref=e154]

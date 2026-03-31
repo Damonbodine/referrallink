@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { formatEnumLabel } from "@/lib/utils";
 
 const languages = ["English", "Spanish", "Vietnamese", "Mandarin", "Arabic", "Other"] as const;
 const incomeLevels = ["BelowPoverty", "LowIncome", "ModerateIncome", "AboveModerate"] as const;
@@ -83,7 +84,7 @@ export function EditClientForm({ client, open, onClose }: EditClientFormProps) {
               <Label>Income Level</Label>
               <Select name="incomeLevel" defaultValue={client.incomeLevel}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{incomeLevels.map((l) => <SelectItem key={l} value={l}>{l.replace(/([A-Z])/g, " $1").trim()}</SelectItem>)}</SelectContent>
+                <SelectContent>{incomeLevels.map((l) => <SelectItem key={l} value={l}>{formatEnumLabel(l)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div>

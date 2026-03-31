@@ -1,0 +1,33 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e119]:
+    - generic [ref=e120]:
+      - heading "Password compromised" [level=1] [ref=e123]
+      - generic [ref=e126]:
+        - img [ref=e127]
+        - paragraph [ref=e130]: This password has been found as part of a breach and can not be used, please reset your password.
+      - generic [ref=e131]:
+        - button "Reset your password" [ref=e132] [cursor=pointer]
+        - paragraph [ref=e135]: Or, sign in with another method
+        - generic [ref=e137]:
+          - button "Sign in with Google Continue with Google" [ref=e141] [cursor=pointer]:
+            - generic [ref=e142]:
+              - generic "Sign in with Google" [ref=e144]
+              - generic [ref=e145]: Continue with Google
+          - link "Back" [ref=e147] [cursor=pointer]:
+            - /url: http://localhost:3001/sign-in/factor-one
+            - paragraph [ref=e148]: Back
+    - generic [ref=e149]:
+      - generic [ref=e150]:
+        - generic [ref=e151]: Don’t have any of these?
+        - link "Get help" [ref=e152] [cursor=pointer]:
+          - /url: http://localhost:3001/sign-in/factor-one
+      - generic [ref=e154]:
+        - generic [ref=e156]:
+          - paragraph [ref=e157]: Secured by
+          - link "Clerk logo" [ref=e158] [cursor=pointer]:
+            - /url: https://go.clerk.com/components
+            - img [ref=e159]
+        - paragraph [ref=e164]: Development mode
+  - button "Open Next.js Dev Tools" [ref=e58] [cursor=pointer]:
+    - img [ref=e59]
+  - alert [ref=e3]

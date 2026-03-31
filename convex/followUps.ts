@@ -6,7 +6,7 @@ export const listByReferral = query({
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) return [];
-    const followUps = await ctx.db.query("followUps").withIndex("by_referralId", (q) => q.eq("referralId", args.referralId)).order("asc").collect();
+    const followUps = await ctx.db.query("followUps").withIndex("by_referralId", (q) => q.eq("referralId", args.referralId)).order("asc").take(100);
     const enriched = await Promise.all(followUps.map(async (f) => {
       const user = await ctx.db.get(f.contactedBy);
       return { ...f, contactedByName: user?.name ?? "Unknown" };

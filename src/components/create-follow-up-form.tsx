@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { formatEnumLabel } from "@/lib/utils";
 
 const methods = ["Phone", "Email", "InPerson", "Portal"] as const;
 const outcomes = ["NoAnswer", "ClientConfirmedAttendance", "ClientMissedAppointment", "ServiceInProgress", "ServiceCompleted", "NeedsReReferral"] as const;
@@ -54,14 +55,14 @@ export function CreateFollowUpForm({ referralId, open, onClose }: CreateFollowUp
             <Label>Method</Label>
             <Select name="method" required>
               <SelectTrigger><SelectValue placeholder="Select method" /></SelectTrigger>
-              <SelectContent>{methods.map((m) => <SelectItem key={m} value={m}>{m === "InPerson" ? "In Person" : m}</SelectItem>)}</SelectContent>
+              <SelectContent>{methods.map((m) => <SelectItem key={m} value={m}>{formatEnumLabel(m)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div>
             <Label>Outcome</Label>
             <Select name="outcome" required>
               <SelectTrigger><SelectValue placeholder="Select outcome" /></SelectTrigger>
-              <SelectContent>{outcomes.map((o) => <SelectItem key={o} value={o}>{o.replace(/([A-Z])/g, " $1").trim()}</SelectItem>)}</SelectContent>
+              <SelectContent>{outcomes.map((o) => <SelectItem key={o} value={o}>{formatEnumLabel(o)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div><Label htmlFor="notes">Notes</Label><Textarea id="notes" name="notes" required /></div>

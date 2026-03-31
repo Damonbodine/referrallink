@@ -1,0 +1,169 @@
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]
+  - generic [ref=e14]:
+    - generic [ref=e17]:
+      - link [ref=e121] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e20]
+        - generic [ref=e23]: ReferralLink
+      - generic [ref=e25]:
+        - generic [ref=e26]: Navigation
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link [ref=e122] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e31]
+              - generic [ref=e36]: Dashboard
+          - listitem [ref=e37]:
+            - link [ref=e123] [cursor=pointer]:
+              - /url: /admin
+              - img [ref=e39]
+              - generic [ref=e42]: Admin
+          - listitem [ref=e43]:
+            - link [ref=e124] [cursor=pointer]:
+              - /url: /referrals
+              - img [ref=e45]
+              - generic [ref=e48]: Referrals
+          - listitem [ref=e49]:
+            - link [ref=e125] [cursor=pointer]:
+              - /url: /clients
+              - img [ref=e51]
+              - generic [ref=e56]: Clients
+          - listitem [ref=e57]:
+            - link [ref=e126] [cursor=pointer]:
+              - /url: /providers
+              - img [ref=e59]
+              - generic [ref=e63]: Providers
+          - listitem [ref=e64]:
+            - link [ref=e127] [cursor=pointer]:
+              - /url: /reports
+              - img [ref=e66]
+              - generic [ref=e69]: Reports
+      - generic [ref=e71]:
+        - paragraph [ref=e72]: Test Admin
+        - paragraph [ref=e73]: Admin
+    - main [ref=e74]:
+      - generic [ref=e75]:
+        - button [ref=e128]:
+          - img
+          - generic [ref=e77]: Toggle Sidebar
+        - separator [ref=e78]
+        - button [ref=e129] [cursor=pointer]:
+          - img [ref=e130]
+      - main [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - heading [level=1] [ref=e131]: Clients
+            - button [ref=e132]:
+              - img
+              - text: Add Client
+          - table [ref=e92]:
+            - rowgroup [ref=e93]:
+              - row [ref=e133]:
+                - columnheader [ref=e134]: Name
+                - columnheader [ref=e135]: Phone
+                - columnheader [ref=e136]: Status
+                - columnheader [ref=e137]: Case Manager
+            - rowgroup [ref=e99]:
+              - row [ref=e138]:
+                - cell [ref=e139]:
+                  - link [ref=e140] [cursor=pointer]:
+                    - /url: /clients/kx7a2xqfr1g6n861mmnswk635h83w59j
+                    - text: Linh Nguyen
+                - cell [ref=e141]: 512-555-1003
+                - cell [ref=e142]:
+                  - generic [ref=e105]: Active
+                - cell [ref=e143]: Marcus Johnson
+              - row [ref=e144]:
+                - cell [ref=e145]:
+                  - link [ref=e146] [cursor=pointer]:
+                    - /url: /clients/kx72x1q0n3ngnmgaascczty14983xmxf
+                    - text: James Thompson
+                - cell [ref=e147]: 512-555-1002
+                - cell [ref=e148]:
+                  - generic [ref=e112]: Active
+                - cell [ref=e149]: Linda Garcia
+              - row [ref=e150]:
+                - cell [ref=e151]:
+                  - link [ref=e152] [cursor=pointer]:
+                    - /url: /clients/kx78s3shx24hj65kdqs2eemc5h83x52h
+                    - text: Ana Morales
+                - cell [ref=e153]: 512-555-1001
+                - cell [ref=e154]:
+                  - generic [ref=e119]: Active
+                - cell [ref=e155]: Marcus Johnson
+  - dialog "New Client" [ref=e159]:
+    - heading "New Client" [level=2] [ref=e161]
+    - generic [ref=e162]:
+      - generic [ref=e163]:
+        - generic [ref=e164]:
+          - generic [ref=e165]: First Name
+          - textbox "First Name" [ref=e166]: QA Test
+        - generic [ref=e167]:
+          - generic [ref=e168]: Last Name
+          - textbox "Last Name" [ref=e169]: ClientOne
+        - generic [ref=e170]:
+          - generic [ref=e171]: Date of Birth
+          - textbox "Date of Birth" [ref=e172]: 1995-06-15
+        - generic [ref=e173]:
+          - generic [ref=e174]: Phone
+          - textbox "Phone" [ref=e175]: 512-555-9999
+        - generic [ref=e176]:
+          - generic [ref=e177]: Email
+          - textbox "Email" [ref=e178]: qa-test@factory512.dev
+        - generic [ref=e179]:
+          - generic [ref=e180]: Street
+          - textbox "Street" [ref=e181]: 100 Congress Ave
+        - generic [ref=e182]:
+          - generic [ref=e183]: City
+          - textbox "City" [ref=e184]: Austin
+        - generic [ref=e185]:
+          - generic [ref=e186]: State
+          - textbox "State" [ref=e187]: TX
+        - generic [ref=e188]:
+          - generic [ref=e189]: ZIP
+          - textbox "ZIP" [ref=e190]: "78701"
+        - generic [ref=e191]:
+          - generic [ref=e192]: Language
+          - combobox [active] [ref=e193]:
+            - generic [ref=e194]: English
+            - img: ▼
+          - textbox [ref=e195]: English
+        - generic [ref=e196]:
+          - generic [ref=e197]: Household Size
+          - spinbutton "Household Size" [ref=e198]: "2"
+        - generic [ref=e199]:
+          - generic [ref=e200]: Income Level
+          - combobox [ref=e201]:
+            - generic [ref=e202]: Select income
+            - img: ▼
+          - textbox [ref=e203]
+        - generic [ref=e204]:
+          - generic [ref=e205]: Insurance
+          - combobox [ref=e206]:
+            - generic [ref=e207]: Select insurance
+            - img: ▼
+          - textbox [ref=e208]
+        - generic [ref=e209]:
+          - generic [ref=e210]: Status
+          - combobox [ref=e211]:
+            - generic [ref=e212]: Active
+            - img: ▼
+          - textbox [ref=e213]: Active
+        - generic [ref=e214]:
+          - generic [ref=e215]: Case Manager
+          - combobox [ref=e216]:
+            - generic [ref=e217]: Assign case manager
+            - img: ▼
+          - textbox [ref=e218]
+      - generic [ref=e219]:
+        - generic [ref=e220]: Notes
+        - textbox "Notes" [ref=e221]
+      - generic [ref=e222]:
+        - button "Cancel" [ref=e223]
+        - button "Create Client" [ref=e224]
+    - button "Close" [ref=e225]:
+      - img
+      - generic [ref=e226]: Close

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { formatEnumLabel } from "@/lib/utils";
 
 const serviceCategories = ["Housing", "FoodAssistance", "MentalHealth", "SubstanceAbuse", "Employment", "LegalAid", "Healthcare", "ChildCare", "Transportation", "Education", "DomesticViolence", "DisabilityServices", "SeniorServices", "FinancialAssistance"] as const;
 const urgencies = ["Routine", "Urgent", "Emergency"] as const;
@@ -81,7 +82,7 @@ export function CreateReferralForm({ open, onClose }: CreateReferralFormProps) {
               <Label>Service Category</Label>
               <Select name="serviceCategory" required>
                 <SelectTrigger><SelectValue placeholder="Select service" /></SelectTrigger>
-                <SelectContent>{serviceCategories.map((c) => <SelectItem key={c} value={c}>{c.replace(/([A-Z])/g, " $1").trim()}</SelectItem>)}</SelectContent>
+                <SelectContent>{serviceCategories.map((c) => <SelectItem key={c} value={c}>{formatEnumLabel(c)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div>

@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Phone, Mail, User, Monitor } from "lucide-react";
+import { formatEnumLabel } from "@/lib/utils";
 
 const methodIcons: Record<string, any> = {
   Phone: Phone,
@@ -63,7 +64,7 @@ export function FollowUpTimeline({ referralId }: FollowUpTimelineProps) {
                   <span className="text-xs text-muted-foreground">{fu.followUpDate}</span>
                 </div>
                 <Badge variant="outline" className={outcomeColors[fu.outcome] ?? ""}>
-                  {fu.outcome.replace(/([A-Z])/g, " $1").trim()}
+                  {formatEnumLabel(fu.outcome)}
                 </Badge>
                 {fu.notes && <p className="text-sm text-muted-foreground mt-2">{fu.notes}</p>}
               </CardContent>

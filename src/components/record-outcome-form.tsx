@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { formatEnumLabel } from "@/lib/utils";
 
 const outcomeStatuses = ["Successful", "PartiallySuccessful", "Unsuccessful", "ClientWithdrew", "ProviderUnableToServe"] as const;
 const satisfactionLevels = ["VeryDissatisfied", "Dissatisfied", "Neutral", "Satisfied", "VerySatisfied"] as const;
@@ -58,7 +59,7 @@ export function RecordOutcomeForm({ referralId, open, onClose }: RecordOutcomeFo
             <Label>Outcome Status</Label>
             <Select name="outcomeStatus" required>
               <SelectTrigger><SelectValue placeholder="Select outcome" /></SelectTrigger>
-              <SelectContent>{outcomeStatuses.map((s) => <SelectItem key={s} value={s}>{s.replace(/([A-Z])/g, " $1").trim()}</SelectItem>)}</SelectContent>
+              <SelectContent>{outcomeStatuses.map((s) => <SelectItem key={s} value={s}>{formatEnumLabel(s)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div><Label htmlFor="servicesProvided">Services Provided</Label><Textarea id="servicesProvided" name="servicesProvided" required /></div>
@@ -66,7 +67,7 @@ export function RecordOutcomeForm({ referralId, open, onClose }: RecordOutcomeFo
             <Label>Client Satisfaction</Label>
             <Select name="clientSatisfaction">
               <SelectTrigger><SelectValue placeholder="Optional" /></SelectTrigger>
-              <SelectContent>{satisfactionLevels.map((s) => <SelectItem key={s} value={s}>{s.replace(/([A-Z])/g, " $1").trim()}</SelectItem>)}</SelectContent>
+              <SelectContent>{satisfactionLevels.map((s) => <SelectItem key={s} value={s}>{formatEnumLabel(s)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="flex items-center gap-2">

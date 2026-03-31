@@ -7,7 +7,7 @@ export const referralVolumeByMonth = query({
     if (!identity) return [];
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
     if (!me || (me.role !== "Admin" && me.role !== "Viewer")) return [];
-    const referrals = await ctx.db.query("referrals").collect();
+    const referrals = await ctx.db.query("referrals").take(100);
     const months: Record<string, number> = {};
     for (let i = 11; i >= 0; i--) {
       const d = new Date();
@@ -30,9 +30,9 @@ export const providerPerformance = query({
     if (!identity) return [];
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
     if (!me || (me.role !== "Admin" && me.role !== "Viewer")) return [];
-    const providers = await ctx.db.query("providers").collect();
-    const referrals = await ctx.db.query("referrals").collect();
-    const outcomes = await ctx.db.query("referralOutcomes").collect();
+    const providers = await ctx.db.query("providers").take(100);
+    const referrals = await ctx.db.query("referrals").take(100);
+    const outcomes = await ctx.db.query("referralOutcomes").take(100);
     const outcomeMap = new Map(outcomes.map((o) => [o.referralId.toString(), o]));
     return providers.map((p) => {
       const pRefs = referrals.filter((r) => r.providerId === p._id);
@@ -55,9 +55,9 @@ export const caseManagerWorkload = query({
     if (!identity) return [];
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
     if (!me || (me.role !== "Admin" && me.role !== "Viewer")) return [];
-    const users = await ctx.db.query("users").collect();
+    const users = await ctx.db.query("users").take(100);
     const caseManagers = users.filter((u) => u.role === "CaseManager");
-    const referrals = await ctx.db.query("referrals").collect();
+    const referrals = await ctx.db.query("referrals").take(100);
     const now = new Date();
     return caseManagers.map((cm) => {
       const cmRefs = referrals.filter((r) => r.referredById === cm._id);

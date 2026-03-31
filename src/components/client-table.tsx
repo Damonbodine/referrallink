@@ -62,7 +62,7 @@ export function ClientTable() {
                   {client.status}
                 </Badge>
               </TableCell>
-              <TableCell>{client.caseManagerName ?? "Unassigned"}</TableCell>
+              <TableCell>{client.assignedCaseManagerName ?? "Unassigned"}</TableCell>
             </TableRow>
           ))}
         </TableBody>

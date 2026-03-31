@@ -14,6 +14,7 @@ import { UrgencyBadge } from "@/components/urgency-badge";
 import { EditClientForm } from "@/components/edit-client-form";
 import Link from "next/link";
 import { ArrowLeft, Pencil } from "lucide-react";
+import { formatEnumLabel } from "@/lib/utils";
 import { useState } from "react";
 
 export default function ClientProfilePage() {
@@ -61,8 +62,8 @@ export default function ClientProfilePage() {
           <CardContent className="space-y-2 text-sm">
             <div><p className="text-muted-foreground">Date of Birth</p><p className="font-medium">{client.dateOfBirth}</p></div>
             <div><p className="text-muted-foreground">Household Size</p><p className="font-medium">{(fullClient as any).householdSize}</p></div>
-            <div><p className="text-muted-foreground">Income Level</p><p className="font-medium">{(fullClient as any).incomeLevel}</p></div>
-            <div><p className="text-muted-foreground">Insurance</p><p className="font-medium">{(fullClient as any).insuranceStatus}</p></div>
+            <div><p className="text-muted-foreground">Income Level</p><p className="font-medium">{formatEnumLabel((fullClient as any).incomeLevel ?? "")}</p></div>
+            <div><p className="text-muted-foreground">Insurance</p><p className="font-medium">{formatEnumLabel((fullClient as any).insuranceStatus ?? "")}</p></div>
           </CardContent>
         </Card>
 

@@ -1,0 +1,101 @@
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]
+  - generic [ref=e14]:
+    - generic [ref=e17]:
+      - link "ReferralLink" [ref=e316] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e20]
+        - generic [ref=e23]: ReferralLink
+      - generic [ref=e25]:
+        - generic [ref=e26]: Navigation
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Dashboard" [ref=e317] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e31]
+              - generic [ref=e36]: Dashboard
+          - listitem [ref=e37]:
+            - link "Admin" [ref=e318] [cursor=pointer]:
+              - /url: /admin
+              - img [ref=e39]
+              - generic [ref=e42]: Admin
+          - listitem [ref=e43]:
+            - link "Referrals" [ref=e319] [cursor=pointer]:
+              - /url: /referrals
+              - img [ref=e45]
+              - generic [ref=e48]: Referrals
+          - listitem [ref=e49]:
+            - link "Clients" [ref=e320] [cursor=pointer]:
+              - /url: /clients
+              - img [ref=e51]
+              - generic [ref=e56]: Clients
+          - listitem [ref=e57]:
+            - link "Providers" [ref=e321] [cursor=pointer]:
+              - /url: /providers
+              - img [ref=e59]
+              - generic [ref=e63]: Providers
+          - listitem [ref=e64]:
+            - link "Reports" [ref=e322] [cursor=pointer]:
+              - /url: /reports
+              - img [ref=e66]
+              - generic [ref=e69]: Reports
+      - generic [ref=e71]:
+        - paragraph [ref=e72]: Test Admin
+        - paragraph [ref=e73]: Admin
+    - main [ref=e74]:
+      - generic [ref=e75]:
+        - button "Toggle Sidebar" [ref=e323]:
+          - img
+          - generic [ref=e77]: Toggle Sidebar
+        - separator [ref=e78]
+        - button "Open user menu" [ref=e324] [cursor=pointer]:
+          - img "Test Admin's logo" [ref=e325]
+      - main [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - heading "Clients" [level=1] [ref=e326]
+            - button "Add Client" [active] [ref=e327]:
+              - img
+              - text: Add Client
+          - table [ref=e92]:
+            - rowgroup [ref=e93]:
+              - row "Name Phone Status Case Manager" [ref=e328]:
+                - columnheader "Name" [ref=e329]
+                - columnheader "Phone" [ref=e330]
+                - columnheader "Status" [ref=e331]
+                - columnheader "Case Manager" [ref=e332]
+            - rowgroup [ref=e99]:
+              - row "QA Test ClientOne 512-555-9999 Active Marcus Johnson" [ref=e333]:
+                - cell "QA Test ClientOne" [ref=e334]:
+                  - link "QA Test ClientOne" [ref=e335] [cursor=pointer]:
+                    - /url: /clients/kx7b3935ngf5hse8tnxxh6zxz183zfab
+                - cell "512-555-9999" [ref=e336]
+                - cell "Active" [ref=e337]:
+                  - generic [ref=e338]: Active
+                - cell "Marcus Johnson" [ref=e339]
+              - row "Linh Nguyen 512-555-1003 Active Marcus Johnson" [ref=e340]:
+                - cell "Linh Nguyen" [ref=e341]:
+                  - link "Linh Nguyen" [ref=e342] [cursor=pointer]:
+                    - /url: /clients/kx7a2xqfr1g6n861mmnswk635h83w59j
+                - cell "512-555-1003" [ref=e343]
+                - cell "Active" [ref=e344]:
+                  - generic [ref=e105]: Active
+                - cell "Marcus Johnson" [ref=e345]
+              - row "James Thompson 512-555-1002 Active Linda Garcia" [ref=e346]:
+                - cell "James Thompson" [ref=e347]:
+                  - link "James Thompson" [ref=e348] [cursor=pointer]:
+                    - /url: /clients/kx72x1q0n3ngnmgaascczty14983xmxf
+                - cell "512-555-1002" [ref=e349]
+                - cell "Active" [ref=e350]:
+                  - generic [ref=e112]: Active
+                - cell "Linda Garcia" [ref=e351]
+              - row "Ana Morales 512-555-1001 Active Marcus Johnson" [ref=e352]:
+                - cell "Ana Morales" [ref=e353]:
+                  - link "Ana Morales" [ref=e354] [cursor=pointer]:
+                    - /url: /clients/kx78s3shx24hj65kdqs2eemc5h83x52h
+                - cell "512-555-1001" [ref=e355]
+                - cell "Active" [ref=e356]:
+                  - generic [ref=e119]: Active
+                - cell "Marcus Johnson" [ref=e357]

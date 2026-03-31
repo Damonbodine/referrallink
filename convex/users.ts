@@ -22,6 +22,8 @@ export const upsertFromClerk = mutation({
     role: v.optional(v.union(v.literal("Admin"), v.literal("CaseManager"), v.literal("ProviderContact"), v.literal("Viewer"))),
   },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("Not authenticated");
     const existing = await ctx.db
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", args.clerkId))
@@ -48,7 +50,7 @@ export const list = query({
     if (!identity) return [];
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
     if (!me || me.role !== "Admin") return [];
-    return await ctx.db.query("users").order("desc").collect();
+    return await ctx.db.query("users").order("desc").take(100);
   },
 });
 

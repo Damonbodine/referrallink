@@ -1,0 +1,122 @@
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]
+  - generic [ref=e14]:
+    - generic [ref=e17]:
+      - link "ReferralLink" [ref=e300] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e20]
+        - generic [ref=e23]: ReferralLink
+      - generic [ref=e25]:
+        - generic [ref=e26]: Navigation
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Dashboard" [ref=e301] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e31]
+              - generic [ref=e36]: Dashboard
+          - listitem [ref=e37]:
+            - link "Admin" [ref=e302] [cursor=pointer]:
+              - /url: /admin
+              - img [ref=e39]
+              - generic [ref=e42]: Admin
+          - listitem [ref=e43]:
+            - link "Referrals" [ref=e303] [cursor=pointer]:
+              - /url: /referrals
+              - img [ref=e45]
+              - generic [ref=e48]: Referrals
+          - listitem [ref=e49]:
+            - link "Clients" [ref=e304] [cursor=pointer]:
+              - /url: /clients
+              - img [ref=e51]
+              - generic [ref=e56]: Clients
+          - listitem [ref=e57]:
+            - link "Providers" [ref=e305] [cursor=pointer]:
+              - /url: /providers
+              - img [ref=e59]
+              - generic [ref=e63]: Providers
+          - listitem [ref=e64]:
+            - link "Reports" [ref=e306] [cursor=pointer]:
+              - /url: /reports
+              - img [ref=e66]
+              - generic [ref=e69]: Reports
+      - generic [ref=e71]:
+        - paragraph [ref=e72]: Test Admin
+        - paragraph [ref=e73]: Admin
+    - main [ref=e74]:
+      - generic [ref=e75]:
+        - button "Toggle Sidebar" [ref=e307]:
+          - img
+          - generic [ref=e77]: Toggle Sidebar
+        - separator [ref=e78]
+        - button "Open user menu" [ref=e308] [cursor=pointer]:
+          - img "Test Admin's logo" [ref=e309]
+      - main [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - heading "Referral Pipeline" [level=1] [ref=e310]
+            - button "New Referral" [active] [ref=e311]:
+              - img
+              - text: New Referral
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - heading "Draft" [level=3] [ref=e312]
+                - generic [ref=e94]: "1"
+              - link "James Thompson Workforce Solutions Capital Area Urgent 3/27/2026" [ref=e313] [cursor=pointer]:
+                - /url: /referrals/mn78rc3s6s2jf6j8dxt4jg6tbn83xq90
+                - generic [ref=e99]:
+                  - paragraph [ref=e100]: James Thompson
+                  - paragraph [ref=e101]: Workforce Solutions Capital Area
+                  - generic [ref=e102]:
+                    - generic [ref=e103]: Urgent
+                    - generic [ref=e104]: 3/27/2026
+            - generic [ref=e105]:
+              - generic [ref=e106]:
+                - heading "Sent" [level=3] [ref=e314]
+                - generic [ref=e108]: "1"
+              - link "Ana Morales SafeHaven Housing Services Emergency 3/9/2026" [ref=e315] [cursor=pointer]:
+                - /url: /referrals/mn7028438vqx7edzchny04pgj583xhry
+                - generic [ref=e113]:
+                  - paragraph [ref=e114]: Ana Morales
+                  - paragraph [ref=e115]: SafeHaven Housing Services
+                  - generic [ref=e116]:
+                    - generic [ref=e117]: Emergency
+                    - generic [ref=e118]: 3/9/2026
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - heading "Accepted" [level=3] [ref=e316]
+                - generic [ref=e122]: "1"
+              - link "James Thompson Hope Community Health Center Routine 3/4/2026" [ref=e317] [cursor=pointer]:
+                - /url: /referrals/mn70r1khwwdbg1pem6ft16hjws83w8z0
+                - generic [ref=e127]:
+                  - paragraph [ref=e128]: James Thompson
+                  - paragraph [ref=e129]: Hope Community Health Center
+                  - generic [ref=e130]:
+                    - generic [ref=e131]: Routine
+                    - generic [ref=e132]: 3/4/2026
+            - generic [ref=e133]:
+              - generic [ref=e134]:
+                - heading "In Progress" [level=3] [ref=e318]
+                - generic [ref=e136]: "1"
+              - link "Linh Nguyen Hope Community Health Center Urgent 2/19/2026" [ref=e319] [cursor=pointer]:
+                - /url: /referrals/mn71fz30b8f1ee412msvnfstkn83xn5d
+                - generic [ref=e141]:
+                  - paragraph [ref=e142]: Linh Nguyen
+                  - paragraph [ref=e143]: Hope Community Health Center
+                  - generic [ref=e144]:
+                    - generic [ref=e145]: Urgent
+                    - generic [ref=e146]: 2/19/2026
+            - generic [ref=e147]:
+              - generic [ref=e148]:
+                - heading "Completed" [level=3] [ref=e320]
+                - generic [ref=e150]: "1"
+              - link "Ana Morales Central Texas Food Bank Routine 1/31/2026" [ref=e321] [cursor=pointer]:
+                - /url: /referrals/mn7064gtwx5gpyd9vkqkjc5q6583wayh
+                - generic [ref=e155]:
+                  - paragraph [ref=e156]: Ana Morales
+                  - paragraph [ref=e157]: Central Texas Food Bank
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: Routine
+                    - generic [ref=e160]: 1/31/2026

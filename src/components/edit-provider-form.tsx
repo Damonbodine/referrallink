@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
+import { formatEnumLabel } from "@/lib/utils";
 
 const serviceCategories = ["Housing", "FoodAssistance", "MentalHealth", "SubstanceAbuse", "Employment", "LegalAid", "Healthcare", "ChildCare", "Transportation", "Education", "DomesticViolence", "DisabilityServices", "SeniorServices", "FinancialAssistance"] as const;
 const capacities = ["Available", "Limited", "Full"] as const;
@@ -95,7 +96,7 @@ export function EditProviderForm({ provider, open, onClose }: EditProviderFormPr
             <div className="flex flex-wrap gap-2 mt-1">
               {serviceCategories.map((cat) => (
                 <Badge key={cat} variant={selectedCategories.includes(cat) ? "default" : "outline"} className="cursor-pointer" onClick={() => toggleCategory(cat)}>
-                  {cat.replace(/([A-Z])/g, " $1").trim()}
+                  {formatEnumLabel(cat)}
                 </Badge>
               ))}
             </div>

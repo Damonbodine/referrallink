@@ -23,13 +23,13 @@ export const list = query({
     if (!me) return [];
     let referrals;
     if (args.status) {
-      referrals = await ctx.db.query("referrals").withIndex("by_status", (q: any) => q.eq("status", args.status)).collect();
+      referrals = await ctx.db.query("referrals").withIndex("by_status", (q: any) => q.eq("status", args.status)).take(100);
     } else if (args.clientId) {
-      referrals = await ctx.db.query("referrals").withIndex("by_clientId", (q: any) => q.eq("clientId", args.clientId)).collect();
+      referrals = await ctx.db.query("referrals").withIndex("by_clientId", (q: any) => q.eq("clientId", args.clientId)).take(100);
     } else if (args.providerId) {
-      referrals = await ctx.db.query("referrals").withIndex("by_providerId", (q: any) => q.eq("providerId", args.providerId)).collect();
+      referrals = await ctx.db.query("referrals").withIndex("by_providerId", (q: any) => q.eq("providerId", args.providerId)).take(100);
     } else {
-      referrals = await ctx.db.query("referrals").order("desc").collect();
+      referrals = await ctx.db.query("referrals").order("desc").take(100);
     }
     if (me.role === "CaseManager") {
       referrals = referrals.filter((r) => r.referredById === me._id);
@@ -147,7 +147,7 @@ export const getDashboardStats = query({
   handler: async (ctx) => {
     const me = await getMe(ctx);
     if (!me) return { draft: 0, sent: 0, accepted: 0, inProgress: 0, needsFollowUp: 0, expired: 0 };
-    let referrals = await ctx.db.query("referrals").collect();
+    let referrals = await ctx.db.query("referrals").take(100);
     if (me.role === "CaseManager") {
       referrals = referrals.filter((r) => r.referredById === me._id);
     }
@@ -159,7 +159,7 @@ export const getDashboardStats = query({
     for (const r of sentReferrals) {
       const refDate = new Date(r.referralDate).getTime();
       if (now - refDate >= threeDaysMs) {
-        const followUps = await ctx.db.query("followUps").withIndex("by_referralId", (q: any) => q.eq("referralId", r._id)).collect();
+        const followUps = await ctx.db.query("followUps").withIndex("by_referralId", (q: any) => q.eq("referralId", r._id)).take(100);
         if (followUps.length === 0) needsFollowUp.push(r);
       }
     }
@@ -179,8 +179,8 @@ export const getAdminStats = query({
   handler: async (ctx) => {
     const me = await getMe(ctx);
     if (!me || (me.role !== "Admin" && me.role !== "Viewer")) return null;
-    const referrals = await ctx.db.query("referrals").collect();
-    const providers = await ctx.db.query("providers").collect();
+    const referrals = await ctx.db.query("referrals").take(100);
+    const providers = await ctx.db.query("providers").take(100);
     const now = new Date();
     const thisMonth = referrals.filter((r) => { const d = new Date(r.referralDate); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
     const lastMonth = referrals.filter((r) => { const d = new Date(r.referralDate); const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1); return d.getMonth() === lm.getMonth() && d.getFullYear() === lm.getFullYear(); });
@@ -208,7 +208,7 @@ export const getByClient = query({
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
     if (!me) return [];
-    let referrals = await ctx.db.query("referrals").withIndex("by_clientId", (q: any) => q.eq("clientId", args.clientId)).order("desc").collect();
+    let referrals = await ctx.db.query("referrals").withIndex("by_clientId", (q: any) => q.eq("clientId", args.clientId)).order("desc").take(100);
     if (me.role === "CaseManager") {
       referrals = referrals.filter((r) => r.referredById === me._id);
     }
@@ -225,7 +225,7 @@ export const expireSentReferrals = internalMutation({
   handler: async (ctx) => {
     const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
     const cutoff = new Date(Date.now() - fourteenDaysMs).toISOString().split("T")[0];
-    const sent = await ctx.db.query("referrals").withIndex("by_status", (q: any) => q.eq("status", "Sent")).collect();
+    const sent = await ctx.db.query("referrals").withIndex("by_status", (q: any) => q.eq("status", "Sent")).take(100);
     let count = 0;
     for (const r of sent) {
       if (r.referralDate <= cutoff) {

@@ -16,9 +16,9 @@ export const list = query({
     if (!identity) return [];
     let providers;
     if (args.status) {
-      providers = await ctx.db.query("providers").withIndex("by_status", (q) => q.eq("status", args.status!)).collect();
+      providers = await ctx.db.query("providers").withIndex("by_status", (q) => q.eq("status", args.status!)).take(100);
     } else {
-      providers = await ctx.db.query("providers").order("desc").collect();
+      providers = await ctx.db.query("providers").order("desc").take(100);
     }
     if (args.serviceCategory) {
       providers = providers.filter((p) => p.serviceCategories.includes(args.serviceCategory as any));
