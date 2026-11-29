@@ -7,7 +7,7 @@ export const list = query({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) return [];
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
-    if (!me) return [];
+    if (!me || !me.isActive || !me.isActive) return [];
     let clients;
     if (args.status) {
       clients = await ctx.db.query("clients").withIndex("by_status", (q) => q.eq("status", args.status!)).take(100);
@@ -36,7 +36,7 @@ export const getById = query({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) return null;
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
-    if (!me) return null;
+    if (!me || !me.isActive || !me.isActive) return null;
     const client = await ctx.db.get(args.clientId);
     if (!client) return null;
     if (me.role === "CaseManager" && client.assignedCaseManagerId !== me._id) return null;
@@ -64,7 +64,7 @@ export const create = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error("Not authenticated");
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
-    if (!me || (me.role !== "Admin" && me.role !== "CaseManager")) throw new Error("Forbidden");
+    if (!me || !me.isActive || (me.role !== "Admin" && me.role !== "CaseManager")) throw new Error("Forbidden");
     return await ctx.db.insert("clients", { ...args, createdAt: Date.now() });
   },
 });
@@ -87,7 +87,7 @@ export const update = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error("Not authenticated");
     const me = await ctx.db.query("users").withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject)).unique();
-    if (!me || (me.role !== "Admin" && me.role !== "CaseManager")) throw new Error("Forbidden");
+    if (!me || !me.isActive || (me.role !== "Admin" && me.role !== "CaseManager")) throw new Error("Forbidden");
     const client = await ctx.db.get(args.clientId);
     if (!client) throw new Error("Client not found");
     if (me.role === "CaseManager" && client.assignedCaseManagerId !== me._id) throw new Error("Forbidden");
