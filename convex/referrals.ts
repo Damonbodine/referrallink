@@ -20,7 +20,7 @@ export const list = query({
   },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) return [];
+    if (!me || !me.isActive || !me.isActive) return [];
     let referrals;
     if (args.status) {
       referrals = await ctx.db.query("referrals").withIndex("by_status", (q: any) => q.eq("status", args.status)).take(100);
@@ -58,7 +58,7 @@ export const getById = query({
   args: { referralId: v.id("referrals") },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) return null;
+    if (!me || !me.isActive || !me.isActive) return null;
     const referral = await ctx.db.get(args.referralId);
     if (!referral) return null;
     if (me.role === "CaseManager" && referral.referredById !== me._id) return null;
@@ -91,7 +91,7 @@ export const create = mutation({
   },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) throw new Error("Not authenticated");
+    if (!me || !me.isActive || !me.isActive) throw new Error("Not authenticated");
     if (me.role !== "Admin" && me.role !== "CaseManager") throw new Error("Forbidden");
     if (args.status === "Sent" && !args.clientConsent) throw new Error("Client consent required to send referral");
     return await ctx.db.insert("referrals", { ...args, referredById: me._id, createdAt: Date.now() });
@@ -106,7 +106,7 @@ export const updateStatus = mutation({
   },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) throw new Error("Not authenticated");
+    if (!me || !me.isActive || !me.isActive) throw new Error("Not authenticated");
     const referral = await ctx.db.get(args.referralId);
     if (!referral) throw new Error("Referral not found");
     if (me.role === "CaseManager" && referral.referredById !== me._id) throw new Error("Forbidden");
@@ -131,7 +131,7 @@ export const update = mutation({
   },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) throw new Error("Not authenticated");
+    if (!me || !me.isActive || !me.isActive) throw new Error("Not authenticated");
     if (me.role !== "Admin" && me.role !== "CaseManager") throw new Error("Forbidden");
     const referral = await ctx.db.get(args.referralId);
     if (!referral) throw new Error("Referral not found");
@@ -146,7 +146,7 @@ export const getDashboardStats = query({
   args: {},
   handler: async (ctx) => {
     const me = await getMe(ctx);
-    if (!me) return { draft: 0, sent: 0, accepted: 0, inProgress: 0, needsFollowUp: 0, expired: 0 };
+    if (!me || !me.isActive || !me.isActive) return { draft: 0, sent: 0, accepted: 0, inProgress: 0, needsFollowUp: 0, expired: 0 };
     let referrals = await ctx.db.query("referrals").take(100);
     if (me.role === "CaseManager") {
       referrals = referrals.filter((r) => r.referredById === me._id);
@@ -178,7 +178,7 @@ export const getAdminStats = query({
   args: {},
   handler: async (ctx) => {
     const me = await getMe(ctx);
-    if (!me || (me.role !== "Admin" && me.role !== "Viewer")) return null;
+    if (!me || !me.isActive || (me.role !== "Admin" && me.role !== "Viewer")) return null;
     const referrals = await ctx.db.query("referrals").take(100);
     const providers = await ctx.db.query("providers").take(100);
     const now = new Date();
@@ -207,7 +207,7 @@ export const getByClient = query({
   args: { clientId: v.id("clients") },
   handler: async (ctx, args) => {
     const me = await getMe(ctx);
-    if (!me) return [];
+    if (!me || !me.isActive || !me.isActive) return [];
     let referrals = await ctx.db.query("referrals").withIndex("by_clientId", (q: any) => q.eq("clientId", args.clientId)).order("desc").take(100);
     if (me.role === "CaseManager") {
       referrals = referrals.filter((r) => r.referredById === me._id);

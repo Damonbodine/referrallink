@@ -19,7 +19,7 @@ function UserSync() {
 
   useEffect(() => {
     if (isAuthenticated && userId && user === null) {
-      upsert({ clerkId: userId, name: "New User", email: "" }).catch(console.error);
+      upsert({}).catch(console.error);
     }
   }, [isAuthenticated, userId, user, upsert]);
 
@@ -28,6 +28,7 @@ function UserSync() {
 
 export default function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useConvexAuth();
+  const me = useQuery(api.users.getCurrentUser, isAuthenticated ? {} : "skip");
 
   if (isLoading) {
     return (
@@ -39,6 +40,18 @@ export default function AuthenticatedLayout({ children }: { children: React.Reac
 
   if (!isAuthenticated) {
     redirect("/sign-in");
+  }
+
+  if (me && !me.isActive) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <h1 className="text-xl font-semibold">Waiting for access</h1>
+        <p className="max-w-md text-muted-foreground">
+          Your account is set up. An admin needs to activate it before you can see referral data.
+        </p>
+        <UserButton signInUrl="/sign-in" />
+      </div>
+    );
   }
 
   return (
